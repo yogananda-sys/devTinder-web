@@ -1,34 +1,42 @@
 import axios from "axios";
 import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff, LogIn } from "lucide-react";
+import { BASE_URL } from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const [emailId, setEmailId] = useState("john@mail.com");
   const [password, setPassword] = useState("John@!23");
   const [showPassword, setShowPassword] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:7777/login",
+        BASE_URL + "login",
         {
           emailId,
           password,
         },
         { withCredentials: true },
       );
-      console.log(res.data);
+      //console.log(res.data);
+      dispatch(addUser(res.data));
+      navigate("/");
     } catch (err) {
       console.error(err);
     }
   };
   return (
-    <div className="min-h-80 flex items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 px-4">
+    <div className="min-h-80 flex items-center justify-center bg-linear-to-br from-indigo-950 via-slate-900 to-purple-950 px-4">
       <div className="w-full max-w-sm py-10">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-8 sm:p-10">
           {/* Header */}
           <div className="text-center mb-4">
-            <div className="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <div className="w-12 h-12 mx-auto mb-2 rounded-xl bg-linear-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
               <LogIn size={30} className="text-white" />
             </div>
 
@@ -103,7 +111,7 @@ const Login = () => {
             {/* Login Button */}
             <button
               onClick={handleLogin}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-300"
+              className="w-full py-3.5 rounded-xl bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-300"
             >
               Login →
             </button>
