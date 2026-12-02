@@ -10,13 +10,14 @@ const Login = () => {
   const [emailId, setEmailId] = useState("john@mail.com");
   const [password, setPassword] = useState("John@!23");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogin = async () => {
     try {
       const res = await axios.post(
-        BASE_URL + "login",
+        BASE_URL + "/login",
         {
           emailId,
           password,
@@ -27,7 +28,8 @@ const Login = () => {
       dispatch(addUser(res.data));
       navigate("/");
     } catch (err) {
-      console.error(err);
+      //console.error(err.response);
+      setError(err?.response?.data || "Something went wrong");
     }
   };
   return (
@@ -107,7 +109,7 @@ const Login = () => {
                 Forgot Password?
               </a>
             </div>
-
+            <p className="text-red-500">{error}</p>
             {/* Login Button */}
             <button
               onClick={handleLogin}
