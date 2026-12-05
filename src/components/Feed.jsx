@@ -7,25 +7,25 @@ import UserCard from "./UserCard";
 
 const Feed = () => {
   const feed = useSelector((store) => store.feed);
+  const user = useSelector((store) => store.user);
   const dispatch = useDispatch();
-  //const navigate = useNavigate();
 
   const getFeed = async () => {
-    if (feed) return;
+    //if (feed) return;
     try {
       const res = await axios.get(BASE_URL + "/feed", {
         withCredentials: true,
       });
-      //console.log(res.data.data);
       dispatch(addFeed(res?.data?.data));
     } catch (err) {
-      console.error(err.response);
+      console.error(err?.response?.data || "Something went wrong");
     }
   };
 
   useEffect(() => {
+    if (!user) return;
     getFeed();
-  }, []);
+  }, [user]);
 
   return (
     feed && (

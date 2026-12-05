@@ -52,7 +52,7 @@ const EditProfile = ({ user }) => {
   return (
     <>
       {success && (
-        <div className="toast toast-top toast-center z-[9999]">
+        <div className="toast toast-top toast-center z-9999">
           <div className="alert alert-success shadow-lg">
             <span>Profile saved successfully.</span>
           </div>

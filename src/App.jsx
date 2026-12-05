@@ -10,12 +10,10 @@ function App() {
   return (
     <>
       <Provider store={appStore}>
-        <BrowserRouter>
+        <BrowserRouter basename="/">
           <Routes>
-            {/* Base Router (Parent One) */}
             <Route path="/" element={<Body />}>
-              {/* Child Routes  IF YOU ACCESS CHILD WE CAN USE OUTLET OTHERWISE WON"T WORK*/}
-              <Route path="/" element={<Feed />}></Route>
+              <Route path="/" element={<Feed />} />
               <Route path="/login" element={<Login />} />
               <Route path="/profile" element={<Profile />} />
             </Route>

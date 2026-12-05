@@ -26,7 +26,7 @@ const Login = () => {
       );
       //console.log(res.data);
       dispatch(addUser(res.data));
-      navigate("/");
+      return navigate("/");
     } catch (err) {
       //console.error(err.response);
       setError(err?.response?.data || "Something went wrong");
