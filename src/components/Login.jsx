@@ -9,7 +9,7 @@ import { useNavigate } from "react-router";
 const Login = () => {
   const [emailId, setEmailId] = useState("john@mail.com");
   const [password, setPassword] = useState("John@!23");
-  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(true);
   const [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();

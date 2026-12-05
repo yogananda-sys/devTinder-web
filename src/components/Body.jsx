@@ -33,9 +33,11 @@ const Body = () => {
 
   return (
     <>
-      <div>
+      <div className="min-h-screen flex flex-col bg-base-200">
+        {/* Main Content */}
         <NavBar />
         <Outlet />
+        <main className="flex-1 w-full px-4 py-8"></main>
         <Footer />
       </div>
     </>
