@@ -27,6 +27,9 @@ const Feed = () => {
     getFeed();
   }, [user]);
 
+  if (!feed) return;
+  if (feed.length === 0) return <div className="flex justify-center my-10">No users found</div>;
+
   return (
     feed && (
       <div className="flex justify-center my-10">

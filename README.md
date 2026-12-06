@@ -30,9 +30,12 @@
 - Edit Profile Feature
 - Show Toast Message on save of profile
 
-
 - New Page - See all my connections
 - New Page - See all my Conenction REquests
+
+- Send/Ignore the user card from the feed
+- Signup New User
+- E2E testing
 
 Body
 NavBar

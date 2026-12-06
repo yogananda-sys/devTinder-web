@@ -1,14 +1,26 @@
+import axios from "axios";
+import { BASE_URL } from "../utils/constants";
+import { removeUserFromFeed } from "../utils/feedSlice";
+import { useDispatch } from "react-redux";
+
 const UserCard = ({ user }) => {
-  const { firstName, lastName, age, gender, about, skills, photoUrl } = user;
+  const { _id, firstName, lastName, age, gender, about, skills, photoUrl } =
+    user;
+  const dispatch = useDispatch();
 
-  const handleIgnore = () => {
-    // Implement ignore functionality here
-    console.log("Ignore button clicked");
-  };
-
-  const handleInterest = () => {
-    // Implement interest functionality here
-    console.log("Interested button clicked");
+  const handleRequests = async (status, id) => {
+    // Implement request functionality here
+    try {
+      const res = await axios.post(
+        BASE_URL + "/request/send/" + status + "/" + id,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeUserFromFeed(id));
+      console.log(res.data.message);
+    } catch (err) {
+      console.error(err.response?.data || "Something went wrong");
+    }
   };
 
   return (
@@ -60,14 +72,14 @@ const UserCard = ({ user }) => {
       {/* Action Buttons */}
       <div className="flex gap-3 mt-5">
         <button
-          onClick={handleIgnore}
+          onClick={() => handleRequests("Ignored", _id)}
           className="btn btn-outline btn-error flex-1 rounded-xl"
         >
           Ignore
         </button>
 
         <button
-          onClick={handleInterest}
+          onClick={() => handleRequests("Interested", _id)}
           className="btn btn-primary flex-1 rounded-xl"
         >
           <span>♥</span>
