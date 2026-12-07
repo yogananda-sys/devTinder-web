@@ -9,8 +9,13 @@ import { useNavigate } from "react-router";
 const Login = () => {
   const [emailId, setEmailId] = useState("john@mail.com");
   const [password, setPassword] = useState("John@!23");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [showPassword, setShowPassword] = useState(true);
   const [error, setError] = useState("");
+
+  const [isLoginForm, setIsLoginForm] = useState(true);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -32,6 +37,22 @@ const Login = () => {
       setError(err?.response?.data || "Something went wrong");
     }
   };
+
+  const handleSignup = async () => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/signup",
+        { firstName, lastName, emailId, password },
+        { withCredentials: true },
+      );
+      dispatch(addUser(res.data.data));
+      return navigate("/profile");
+    } catch (err) {
+      //console.error(err.response);
+      setError(err?.response?.data || "Something went wrong");
+    }
+  };
+
   return (
     <div className="min-h-80 flex items-center justify-center bg-linear-to-br from-indigo-950 via-slate-900 to-purple-950 px-4">
       <div className="w-full max-w-sm py-10">
@@ -42,12 +63,58 @@ const Login = () => {
               <LogIn size={30} className="text-white" />
             </div>
 
-            <h2 className="text-2xl font-bold text-white">Welcome Back!</h2>
-            <p className="text-gray-300 mt-1">Login to continue your journey</p>
+            <h2 className="text-2xl font-bold text-white">
+              {isLoginForm ? "Welcome Back!" : "Create Account"}
+            </h2>
+            <p className="text-gray-300 mt-1">
+              {isLoginForm
+                ? "Login to continue your journey"
+                : "Sign up to get started"}
+            </p>
           </div>
 
           {/* Form */}
           <div className="space-y-2">
+            <>
+              {/* First Name */}
+              {!isLoginForm && (
+                <div className="form-control w-full mb-6">
+                  <label className="block text-sm font-medium text-gray-200 mb-2">
+                    <span className="label-text text-white font-semibold">
+                      First Name
+                    </span>
+                  </label>
+
+                  <input
+                    type="text"
+                    placeholder="Enter first name"
+                    className="w-full pl-4 pr-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
+              {/* Last Name */}
+              {!isLoginForm && (
+                <div className="form-control w-full mb-5">
+                  <label className="block text-sm font-medium text-gray-200 mb-2">
+                    <span className="label-text text-white font-semibold ">
+                      Last Name
+                    </span>
+                  </label>
+
+                  <input
+                    type="text"
+                    placeholder="Enter last name"
+                    className="w-full pl-4 pr-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
+            </>
             {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-200 mb-2">
@@ -101,36 +168,41 @@ const Login = () => {
             </div>
 
             {/* Forgot Password */}
-            <div className="flex justify-end">
-              <a
-                href="/forgot-password"
-                className="text-sm text-indigo-300 hover:text-indigo-200 transition"
-              >
-                Forgot Password?
-              </a>
-            </div>
+            {isLoginForm && (
+              <div className="flex justify-end">
+                <a
+                  href="/forgot-password"
+                  className="text-sm text-indigo-300 hover:text-indigo-200 transition"
+                >
+                  Forgot Password?
+                </a>
+              </div>
+            )}
             <p className="text-red-500">{error}</p>
             {/* Login Button */}
             <button
-              onClick={handleLogin}
-              className="w-full py-3.5 rounded-xl bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-300"
+              onClick={isLoginForm ? handleLogin : handleSignup }
+              className="w-full py-3.5 mt-3 rounded-xl bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-300"
             >
-              Login →
+              {isLoginForm ? "Login" : "Sign Up"}
             </button>
           </div>
 
           {/* Footer */}
-          <div className="mt-8 text-center">
-            <p className="text-gray-300 text-sm">
-              Don't have an account?
-              <a
-                href="/signup"
-                className="text-indigo-300 font-semibold ml-1 hover:text-white transition"
-              >
-                Sign Up
-              </a>
-            </p>
-          </div>
+          {isLoginForm && (
+            <div className="mt-8 text-center">
+              <p className="text-gray-300 text-sm">
+                Don't have an account?
+                <a
+                  href="#"
+                  onClick={() => setIsLoginForm((val) => !val)}
+                  className="text-indigo-300 font-semibold ml-1 hover:text-white transition"
+                >
+                  Sign Up
+                </a>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
