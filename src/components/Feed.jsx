@@ -4,6 +4,7 @@ import { BASE_URL } from "../utils/constants";
 import { addFeed } from "../utils/feedSlice";
 import { useEffect } from "react";
 import UserCard from "./UserCard";
+import UserCardSwipe from "./UserCardSwipe";
 
 const Feed = () => {
   const feed = useSelector((store) => store.feed);
@@ -33,7 +34,8 @@ const Feed = () => {
   return (
     feed && (
       <div className="flex justify-center my-10">
-        <UserCard user={feed[0]} />
+        {/* <UserCard user={feed[0]} /> */}
+        <UserCardSwipe user={feed[0]} />
       </div>
     )
   );

@@ -181,7 +181,7 @@ const Login = () => {
             <p className="text-red-500">{error}</p>
             {/* Login Button */}
             <button
-              onClick={isLoginForm ? handleLogin : handleSignup }
+              onClick={isLoginForm ? handleLogin : handleSignup}
               className="w-full py-3.5 mt-3 rounded-xl bg-linear-to-r from-indigo-500 to-purple-600 text-white font-semibold text-lg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-300"
             >
               {isLoginForm ? "Login" : "Sign Up"}
