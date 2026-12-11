@@ -14,7 +14,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(true);
   const [error, setError] = useState("");
 
-  const [isLoginForm, setIsLoginForm] = useState(true);
+  const [isLoginForm, setIsLoginForm] = useState(false);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
