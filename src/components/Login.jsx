@@ -189,20 +189,21 @@ const Login = () => {
           </div>
 
           {/* Footer */}
-          {isLoginForm && (
-            <div className="mt-8 text-center">
-              <p className="text-gray-300 text-sm">
-                Don't have an account?
-                <a
-                  href="#"
-                  onClick={() => setIsLoginForm((val) => !val)}
-                  className="text-indigo-300 font-semibold ml-1 hover:text-white transition"
-                >
-                  Sign Up
-                </a>
-              </p>
-            </div>
-          )}
+
+          <div className="mt-8 text-center">
+            <p className="text-gray-300 text-sm">
+              {isLoginForm
+                ? "Don't have an account?"
+                : "Already have an account?"}
+              <a
+                href="#"
+                onClick={() => setIsLoginForm((val) => !val)}
+                className="text-indigo-300 font-semibold ml-1 hover:text-white transition"
+              >
+                {isLoginForm ? "Sign Up" : "Login"}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </div>
