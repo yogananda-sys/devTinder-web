@@ -44,17 +44,15 @@ Route=/login => Login
 Route=/connetions => Connections
 Router=/profile => Profile
 
-
-
 # Deployment
 
-    - Signup on AWS 
+    - Signup on AWS
     - Launch instance
     - chmod 400 <secret>.pem
     - ssh -i "devTinder-secret.pem" ubuntu@ec2-43-204-96-49.ap-south-1.compute.amazonaws.com
     - Install Node version 16.17.0
     - Git clone
-    - Frontend    
+    - Frontend
         - npm install  -> dependencies install
         - npm run build
         - sudo apt update
@@ -75,19 +73,17 @@ Router=/profile => Profile
         - restart nginx - sudo systemctl restart nginx
         - Modify the BASEURL in frontend project to "/api"
 
-
-
-# Ngxinx config: 
+# Ngxinx config:
 
         Frontend = http://43.204.96.49/
         Backend = http://43.204.96.49:7777/
-    
+
         Domain name = devtinder.com => 43.204.96.49
 
         Frontend = devtinder.com
         Backend = devtinder.com:7777 => devtinder.com/api
 
-        nginx config : 
+        nginx config :
 
         server_name 43.204.96.49;
 
@@ -107,8 +103,7 @@ Router=/profile => Profile
     - change the nameservers on godaddy and point it to cloudflare
     - wait for sometime till your nameservers are updated ~15 minutes
     - DNS record: A devtinder.in 43.204.96.49
-    - Enable SSL for website 
-
+    - Enable SSL for website
 
 # Sending Emails via SES
 
@@ -117,11 +112,24 @@ Router=/profile => Profile
     - Amazon SES: Create an Identity
     - Verify your domain name
     - Verify an email address identity
-    - Install AWS SDK - v3 
+    - Install AWS SDK - v3
     - Code Example https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javascriptv3/example_code/ses#code-examples
     - Setup SesClient
     - Access Credentials should be created in IAm under SecurityCredentials Tab
     - Add the credentials to the env file
     - Write code for SESClient
     - Write code for Sending email address
-    - Make the email dynamic by passing more params to the run function        
+    - Make the email dynamic by passing more params to the run function
+
+# Scheduling cron jobs in NodeJS
+
+    - Installing node-cron
+    - Learning about cron expressions syntax - crontab.guru
+    - Schedule a job
+    - Insatlling date-fns
+    - Find all the unique  email Id who have got connection Request in previous day
+    - Send Email
+    - Explore queue mechanim to send bulk emails
+    - Amazon SES Bulk Emails
+    - Make sendEmail function dynamic
+    - bee-queue & bull npm packages
