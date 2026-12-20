@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constants";
 
 const membershipPlans = [
@@ -44,6 +44,21 @@ const membershipPlans = [
 const Premium = () => {
   const [selectedPlan, setSelectedPlan] = useState("premium");
   const [loading, setLoading] = useState(false);
+  const [isUserPremium, setIsUserPremium] = useState(false);
+
+  useEffect(() => {
+    verifyPremiumUser();
+  }, []);
+
+  const verifyPremiumUser = async () => {
+    const res = await axios.get(BASE_URL + "/premium/verify", {
+      withCredentials: true,
+    });
+
+    if (res.data.isPremium) {
+      setIsUserPremium(true);
+    }
+  };
 
   const selected = membershipPlans.find((plan) => plan.id === selectedPlan);
 
@@ -77,6 +92,7 @@ const Premium = () => {
         theme: {
           color: "#D9A441",
         },
+        handler: verifyPremiumUser,
         modal: {
           ondismiss: () => setLoading(false),
         },
@@ -96,7 +112,11 @@ const Premium = () => {
     }
   };
 
-  return (
+  return isUserPremium ? (
+    <div className="flex justify-center my-10">
+      You're already a premium user
+    </div>
+  ) : (
     <div className="min-h-screen relative overflow-hidden bg-base-200 px-4 py-12 sm:px-6 lg:px-8">
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
